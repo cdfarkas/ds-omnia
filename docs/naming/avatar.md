@@ -13,7 +13,7 @@ Omnia needs an identity-image atom: a person, bot or organisation shown as a pic
 
 ## Survey
 
-11 rows. 9 gave a usable answer. Carbon and the Stonal LDSR design system returned nothing usable (see notes). Each row's source tag points to the Sources list; a second tag in a cell means that cell comes from another page.
+10 rows. 9 gave a usable answer. Carbon returned nothing usable (see notes). Each row's source tag points to the Sources list; a second tag in a cell means that cell comes from another page.
 
 | System | (1) Component | (2) Size | (3) Shape | (4) Fallback (no image) | (5) Status / presence | (6) Grouping | Src |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,6 @@ Omnia needs an identity-image atom: a person, bot or organisation shown as a pic
 | GitHub Primer | `Avatar` | `size`: number or `{narrow, regular, wide}` (default `20`) | `square`: boolean; circle for people, square for bots, teams, organisations | none: the source renders one `<img>` with no `onError` | not covered | `AvatarStack` (2 to 4 avatars; `alignRight`, `disableExpand`); `AvatarPair` named by the Component Gallery (S13) | S9 |
 | Adobe Spectrum | `Avatar` | `size`: `avatar-size-50` to `avatar-size-700` or a number (S2 page: default `24`) | not covered | not covered | not covered | not covered | S10 |
 | IBM Carbon | not found | not found | not found | not found | not found | not found | S11 |
-| Stonal LDSR | not found | not found | not found | not found | not found | not found | S12 |
 
 Notes on cells:
 
@@ -38,7 +37,6 @@ Notes on cells:
 - Primer: the Avatar page lists `src`, `alt` (default `''`), `size`, `square`; the AvatarStack page's fuller props table was truncated in the fetch (S9).
 - Spectrum: two pages read (classic and S2) disagree on the size scale and default; neither documents shape, fallback, group or status (S10).
 - Carbon: `carbondesignsystem.com/components/avatar/usage/` returned 404, and a web search found no Avatar page. That is "not found", not proof of absence.
-- Stonal LDSR: a web search returned no public documentation, and the local vault mentions "LDSR" only in unrelated notes. Not verified.
 - The Component Gallery lists 38 avatar examples across about 35 systems and, in the entries read, uses only "Avatar" plus the group names AvatarGroup (Gestalt), Avatar pair and Avatar stack (Primer). It describes the component as "A graphical representation of a user: usually a photo, illustration, or initial" (S13).
 
 ## Patterns observed
@@ -174,8 +172,7 @@ All opened 2026-11-02.
 - S9 GitHub Primer: https://primer.style/product/components/avatar/ , https://primer.style/product/components/avatar-stack/ , https://raw.githubusercontent.com/primer/react/main/packages/react/src/Avatar/Avatar.tsx
 - S10 Adobe Spectrum: https://react-spectrum.adobe.com/react-spectrum/Avatar.html , https://react-spectrum.adobe.com/Avatar
 - S11 IBM Carbon: https://carbondesignsystem.com/components/avatar/usage/ (404)
-- S12 Stonal LDSR: no public page found (web search "Stonal LDSR design system avatar component")
 - S13 Component Gallery: https://component.gallery/components/avatar/
 - S14 WCAG 2.1 Understanding 1.1.1: https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html
 
-Could not open or not found: Carbon avatar page (404), Stonal LDSR (no public docs), Material (M3), Apple HIG, GOV.UK, Fluent (`Persona`), and the full AvatarStack props table on Primer (truncated).
+Could not open or not found: Carbon avatar page (404), Material (M3), Apple HIG, GOV.UK, Fluent (`Persona`), and the full AvatarStack props table on Primer (truncated).
