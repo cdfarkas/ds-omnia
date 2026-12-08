@@ -7,9 +7,8 @@ Proposed
 ## Context
 
 Omnia is a greenfield, portfolio-grade design system. It needs a current, well-supported
-component stack and a catalogue/test host that demonstrates recent best practice, without legacy
-baggage from the Stonal `lib-design-system-react` it is inspired by (which carried deprecated Sass
-and dual test runners).
+component stack and a catalogue/test host that demonstrates recent best practice, without the legacy
+baggage older component libraries often carry, such as deprecated Sass and dual test runners.
 
 Versions were verified clean on 2026-10-29: Storybook **10.6.5** (`@storybook/react-vite`) supports
 React 19, Vite and the addon set (vitest, a11y, themes); react-vite peers accept Vite ^5–^8 and

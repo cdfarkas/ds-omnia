@@ -6,9 +6,9 @@ Proposed — token names superseded in part by ADR 0013 (`--omnia-` prefix).
 
 ## Context
 
-A reskin (neutral ↔ pixel, light ↔ dark) only works if component styles never hard-code values. The
-LDSR this project learns from treated "use tokens" as a convention, so raw values leaked into
-component CSS and the theme could not be swapped cleanly.
+A reskin (neutral ↔ pixel, light ↔ dark) only works if component styles never hard-code values. When
+"use tokens" is only a convention, raw values leak into component CSS and the theme cannot be
+swapped cleanly.
 
 A contract that is only documented is a wish. It needs a fitness function that fails the build.
 

@@ -7,7 +7,7 @@ Proposed
 ## Context
 
 The system needs scoped component styles, a predictable cascade, and token-driven theming across two
-axes (theme × skin). Options considered: Sass (as in the LDSR this project learns from), a CSS-in-JS
+axes (theme × skin). Options considered: Sass, a CSS-in-JS
 runtime, or plain CSS Modules with native platform features.
 
 Sass is now effectively legacy for this use and adds a compile step for little gain over native
