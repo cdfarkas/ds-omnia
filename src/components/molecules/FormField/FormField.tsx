@@ -278,7 +278,7 @@ function FormFieldRoot({
   ]);
 
   return (
-    <FormFieldContext value={value}>
+    <FormFieldContext.Provider value={value}>
       <div
         ref={ref}
         className={join(styles.root, className)}
@@ -289,7 +289,7 @@ function FormFieldRoot({
         onInvalid={handleInvalid}
         {...rest}
       />
-    </FormFieldContext>
+    </FormFieldContext.Provider>
   );
 }
 
