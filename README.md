@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@cfarkas/omnia"><img src="https://img.shields.io/npm/v/@cfarkas/omnia" alt="npm version" /></a>
   <a href="https://codecov.io/gh/cdfarkas/ds-omnia"><img src="https://codecov.io/gh/cdfarkas/ds-omnia/branch/main/graph/badge.svg" alt="Coverage" /></a>
 </p>
 

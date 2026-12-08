@@ -15,6 +15,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      version: ${{ steps.changesets.outputs.published == 'true' && fromJSON(steps.changesets.outputs.published-packages)[0].version || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,9 +34,21 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Version PR or publish
+        id: changesets
         uses: changesets/action@v2
         with:
           version-script: pnpm version-packages
           publish-script: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  npm-deployment:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@cfarkas/omnia/v/${{ needs.release.outputs.version }}
+    steps:
+      - run: echo "Published @cfarkas/omnia ${{ needs.release.outputs.version }}"
