@@ -160,7 +160,7 @@ export function OmniaThemeProvider({
     [theme, skin, locale, setTheme, setSkin, setLocale, toggleTheme],
   );
 
-  return <ThemeContext value={value}>{children}</ThemeContext>;
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 /** Read the active theme, skin and locale, plus their setters, from the nearest provider. */
