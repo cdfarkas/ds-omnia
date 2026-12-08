@@ -57,3 +57,10 @@ a credential is still the explicit, separate step that enables publishing.
 ## Update 2026-11-18
 
 Publishing is now enabled (`"private": true` removed, package renamed to `@cfarkas/omnia`): see the ADR 0011 update of the same date.
+
+## Update 2026-12-08
+
+The paragraph "npm publish stays impossible" no longer holds: ADR 0011 lifted the publish lock on
+2026-11-18 and moved publishing to npm trusted publishing on 2026-11-25. `release.yml` no longer
+wires `NPM_TOKEN` or `NODE_AUTH_TOKEN`, and the `NPM_TOKEN` repository secret was deleted on
+2026-12-08. See ADR 0011.
