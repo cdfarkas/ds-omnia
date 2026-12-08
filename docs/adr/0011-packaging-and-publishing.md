@@ -5,6 +5,7 @@
 Proposed — the "Release CI" clause is amended by ADR 0018 (release.yml runs on push to main). The
 publish lock (`"private": true`) was lifted on 2026-11-18, see "Update 2026-11-18".
 Publishing moved to npm trusted publishing on 2026-11-25, see "Update 2026-11-25".
+The `NPM_TOKEN` repository secret was deleted on 2026-12-08, see "Update 2026-12-08".
 
 ## Context
 
@@ -212,3 +213,11 @@ OIDC token. The publish through OIDC has not been exercised yet.
 
 Follow-up once `0.4.0` is published: delete the `NPM_TOKEN` secret and the npm token, and disallow
 tokens in the package's publishing access.
+
+## Update 2026-12-08
+
+The OIDC publish is now exercised: `0.4.0` was published by GitHub Actions through trusted
+publishing ([Release run](https://github.com/cdfarkas/ds-omnia/actions/runs/45773341013)). The
+`NPM_TOKEN` repository secret was deleted on 2026-12-08; no workflow read it any more. Deleting the
+npm token itself and disallowing tokens in the package's publishing access are owner steps on
+npmjs.com, not recorded here as done.

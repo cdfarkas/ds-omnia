@@ -38,3 +38,8 @@ The workflow, both Chromatic dependencies (and their lockfile and `pnpm-workspac
 - The owner must also, outside this repo: uninstall the Chromatic GitHub App, delete the
   `CHROMATIC_PROJECT_TOKEN` repository secret, and remove any required status check named
   `Chromatic` / "UI Tests" from branch protection, or PRs will stay blocked on a check that no longer runs.
+
+## Update 2026-12-08
+
+The `CHROMATIC_PROJECT_TOKEN` repository secret was deleted on 2026-12-08. The other two owner steps
+listed above (the Chromatic GitHub App, branch protection checks) are not verified here.
