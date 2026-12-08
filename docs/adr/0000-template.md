@@ -4,7 +4,7 @@
 
 ## Status
 
-Proposed <!-- Proposed | Accepted | Superseded by ADR-NNNN | Deprecated -->
+Proposed <!-- Proposed | Accepted (YYYY-MM-DD). | Superseded by ADR NNNN (YYYY-MM-DD). -->
 
 ## Context
 
