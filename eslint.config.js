@@ -10,6 +10,9 @@ export default tseslint.config(
     ignores: [
       'dist',
       'storybook-static',
+      '.design-sync',
+      '.ds-sync',
+      'ds-bundle',
       'coverage',
       'visual-report',
       'node_modules',

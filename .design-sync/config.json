@@ -1,0 +1,227 @@
+{
+  "pkg": "@cfarkas/omnia",
+  "globalName": "Omnia",
+  "shape": "storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "corepack pnpm run build",
+  "titleMap": {
+    "Languageswitcher": "LanguageSwitcher",
+    "Themeswitcher": "ThemeSwitcher",
+    "Themeprovider": "OmniaThemeProvider"
+  },
+  "provider": {
+    "component": "OmniaThemeProvider",
+    "props": {
+      "defaultTheme": "light",
+      "defaultSkin": "default",
+      "defaultLocale": "en"
+    }
+  },
+  "storyImports": {
+    "shim": ["glyphMap"]
+  },
+  "extraFonts": [
+    "node_modules/@fontsource/archivo-black/index.css",
+    "node_modules/@fontsource/press-start-2p/index.css",
+    "node_modules/@fontsource-variable/fraunces/index.css",
+    "node_modules/@fontsource-variable/space-grotesk/index.css"
+  ],
+  "overrides": {
+    "PageTemplate": {
+      "cardMode": "column",
+      "skip": ["templates-pagetemplate--overridden"]
+    },
+    "Badge": {
+      "skip": [
+        "atoms-badge--dark-neutral",
+        "atoms-badge--pixel-light",
+        "atoms-badge--pixel-dark",
+        "atoms-badge--overridden"
+      ]
+    },
+    "Button": {
+      "skip": [
+        "atoms-button--dark-neutral",
+        "atoms-button--pixel-light",
+        "atoms-button--pixel-dark",
+        "atoms-button--overridden"
+      ]
+    },
+    "Checkbox": {
+      "skip": [
+        "atoms-checkbox--dark-neutral",
+        "atoms-checkbox--pixel-light",
+        "atoms-checkbox--pixel-dark",
+        "atoms-checkbox--overridden"
+      ]
+    },
+    "Divider": {
+      "skip": [
+        "atoms-divider--dark-neutral",
+        "atoms-divider--pixel-light",
+        "atoms-divider--pixel-dark",
+        "atoms-divider--playground",
+        "atoms-divider--overridden"
+      ]
+    },
+    "Heading": {
+      "skip": [
+        "atoms-heading--dark-neutral",
+        "atoms-heading--pixel-light",
+        "atoms-heading--pixel-dark",
+        "atoms-heading--overridden"
+      ]
+    },
+    "Icon": {
+      "skip": [
+        "atoms-icon--dark-neutral",
+        "atoms-icon--pixel-light",
+        "atoms-icon--pixel-dark",
+        "atoms-icon--overridden"
+      ]
+    },
+    "Indicator": {
+      "skip": [
+        "atoms-indicator--dark-neutral",
+        "atoms-indicator--pixel-light",
+        "atoms-indicator--pixel-dark",
+        "atoms-indicator--overridden"
+      ]
+    },
+    "Input": {
+      "skip": [
+        "atoms-input--dark-neutral",
+        "atoms-input--pixel-light",
+        "atoms-input--pixel-dark",
+        "atoms-input--overridden"
+      ]
+    },
+    "LanguageSwitcher": {
+      "skip": [
+        "atoms-language-switcher--dark-neutral",
+        "atoms-language-switcher--pixel-light",
+        "atoms-language-switcher--pixel-dark"
+      ]
+    },
+    "Link": {
+      "skip": [
+        "atoms-link--dark-neutral",
+        "atoms-link--pixel-light",
+        "atoms-link--pixel-dark",
+        "atoms-link--overridden"
+      ]
+    },
+    "Spinner": {
+      "skip": [
+        "atoms-spinner--dark-neutral",
+        "atoms-spinner--pixel-light",
+        "atoms-spinner--pixel-dark",
+        "atoms-spinner--overridden"
+      ]
+    },
+    "Switch": {
+      "skip": [
+        "atoms-switch--dark-neutral",
+        "atoms-switch--pixel-light",
+        "atoms-switch--pixel-dark",
+        "atoms-switch--overridden"
+      ]
+    },
+    "Text": {
+      "skip": [
+        "atoms-text--dark-neutral",
+        "atoms-text--pixel-light",
+        "atoms-text--pixel-dark",
+        "atoms-text--overridden"
+      ]
+    },
+    "Textarea": {
+      "skip": [
+        "atoms-textarea--dark-neutral",
+        "atoms-textarea--pixel-light",
+        "atoms-textarea--pixel-dark",
+        "atoms-textarea--overridden"
+      ]
+    },
+    "ThemeSwitcher": {
+      "skip": [
+        "atoms-theme-switcher--dark-neutral",
+        "atoms-theme-switcher--pixel-light",
+        "atoms-theme-switcher--pixel-dark"
+      ]
+    },
+    "Card": {
+      "skip": [
+        "molecules-card--dark-neutral",
+        "molecules-card--pixel-light",
+        "molecules-card--pixel-dark",
+        "molecules-card--overridden"
+      ]
+    },
+    "DescriptionList": {
+      "skip": [
+        "molecules-descriptionlist--dark-neutral",
+        "molecules-descriptionlist--pixel-light",
+        "molecules-descriptionlist--pixel-dark",
+        "molecules-descriptionlist--overridden"
+      ]
+    },
+    "FormField": {
+      "skip": [
+        "molecules-formfield--dark-neutral",
+        "molecules-formfield--pixel-light",
+        "molecules-formfield--pixel-dark",
+        "molecules-formfield--overridden"
+      ]
+    },
+    "List": {
+      "skip": [
+        "molecules-list--dark-neutral",
+        "molecules-list--pixel-light",
+        "molecules-list--pixel-dark",
+        "molecules-list--overridden"
+      ]
+    },
+    "NavBar": {
+      "skip": [
+        "molecules-navbar--dark-neutral",
+        "molecules-navbar--pixel-light",
+        "molecules-navbar--pixel-dark",
+        "molecules-navbar--overridden"
+      ]
+    },
+    "SectionHeading": {
+      "skip": [
+        "molecules-sectionheading--dark-neutral",
+        "molecules-sectionheading--pixel-light",
+        "molecules-sectionheading--pixel-dark",
+        "molecules-sectionheading--overridden"
+      ]
+    },
+    "Stat": {
+      "skip": [
+        "molecules-stat--dark-neutral",
+        "molecules-stat--pixel-light",
+        "molecules-stat--pixel-dark",
+        "molecules-stat--overridden"
+      ]
+    },
+    "Avatar": {
+      "skip": ["atoms-avatar--overridden"]
+    },
+    "Container": {
+      "skip": ["atoms-container--overridden"]
+    },
+    "Grid": {
+      "skip": ["atoms-grid--overridden"]
+    },
+    "Stack": {
+      "skip": ["atoms-stack--overridden"]
+    },
+    "AppHeader": {
+      "skip": ["organisms-appheader--overridden"]
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "guidelinesGlob": ["docs/ARCHITECTURE.md", "docs/components.md", "docs/overrides.md"]
+}
