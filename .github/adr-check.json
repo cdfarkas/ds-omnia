@@ -1,0 +1,14 @@
+{
+  "living_docs": [
+    "AGENTS.md",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/components.md",
+    "docs/for-agents.md",
+    "docs/governance.md",
+    "docs/overrides.md",
+    "docs/testing.md",
+    "docs/visual-validation.md"
+  ],
+  "legacy_before": 37
+}
