@@ -4,6 +4,8 @@
 
 Accepted <!-- supersedes ADR 0017 -->
 
+The server-rendering behaviour is amended by ADR 0037.
+
 ## Context
 
 ADR 0017 made `OmniaThemeProvider` Omnia's single theming mechanism, writing `data-theme`/`data-skin`
@@ -70,23 +72,3 @@ unchanged: it handles no locale state.
 
 Story-less MDX pages never run the Storybook decorator, so `.storybook/preview.tsx` also mirrors the
 `locale` toolbar global onto `<html lang>` from a channel listener registered in `beforeAll`.
-
-## Update 2026-12-09
-
-Two server-rendering defects are fixed, each reproduced first by a failing test in
-`src/lib/OmniaThemeProvider.test.tsx`.
-
-- **Stored choice at hydration.** The uncontrolled provider read `localStorage` during its first
-  render, so the client's first render differed from the server HTML: a stored locale raised React
-  hydration error #418, and a stored theme left `ThemeSwitcher` on the server's `aria-pressed`. The
-  first render now uses the defaults, like the server, and a layout effect applies the stored choice
-  right after hydration, before paint, then persists it as before.
-- **Process-wide locale.** Seven components called `t()` without a locale and so read the module
-  locale, which a concurrent server render can change: a component that suspended came out in the
-  other request's language. Every Omnia component now passes the locale from `useTheme()` to `t()`.
-  Outside a provider, `useTheme().locale` returns `getLocale()`, so `setLocale` still drives
-  components rendered without one.
-
-The provider still mirrors its locale into the i18n module for non-React callers; that mirror stays
-process-wide, so a consumer's own server-rendered component passes `useTheme().locale` to `t()`. No
-public API changed.
