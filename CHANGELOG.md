@@ -1,5 +1,13 @@
 # @cfarkas/omnia
 
+## 0.4.2
+
+### Patch Changes
+
+- ebde41b: Fix `<Grid gap="none">`, which collapsed to a single column, and give `Input` its disabled look when a parent `<fieldset disabled>` disables it.
+- ba778fc: Fix server rendering with `OmniaThemeProvider`: a theme or locale stored in the browser no longer causes a hydration error or a wrong `ThemeSwitcher` state, and components read the locale from their provider, so concurrent server renders keep their own language.
+- 805e741: Docs: the README names `FormField.Label` instead of a `Dialog` that does not ship, and the Input page points at `FormField` for the field's label.
+
 ## 0.4.1
 
 ### Patch Changes
