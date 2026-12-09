@@ -7,7 +7,7 @@ import { composeStories } from '@storybook/react-vite';
 import { Grid, type GridGap } from './Grid';
 import * as stories from './Grid.stories';
 
-const { Columns } = composeStories(stories);
+const { Columns, Playground } = composeStories(stories);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -104,5 +104,11 @@ describe('Grid edge cases', () => {
       el.getAttribute('data-columns'),
     );
     expect(counts).toEqual(['2', '3', '4']);
+  });
+
+  test('gap none keeps the columns', async () => {
+    container.style.inlineSize = '960px';
+    await mount(<Playground gap="none" />);
+    expect(getComputedStyle(rootPart()).gridTemplateColumns.split(' ')).toHaveLength(3);
   });
 });

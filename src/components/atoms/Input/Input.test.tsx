@@ -109,4 +109,13 @@ describe('Input edge cases', () => {
     expect(input.disabled).toBe(true);
     expect(part('root')?.hasAttribute('data-disabled')).toBe(true);
   });
+
+  test('a disabled fieldset gives the input the disabled look', async () => {
+    await mount(
+      <fieldset disabled>
+        <Playground />
+      </fieldset>,
+    );
+    expect(getComputedStyle(part('root') as HTMLElement).borderTopStyle).toBe('dashed');
+  });
 });
