@@ -16,9 +16,9 @@ import * as InputStories from './Input.stories';
       </p>
       <ul>
         <li>
-          <strong>Always give it a name.</strong> Pair every input with a{' '}
-          <code>&lt;label htmlFor&gt;</code> or an <code>aria-label</code> until the
-          planned wrapping field component exists. A placeholder is never a label.
+          <strong>Always give it a name.</strong> Wrap it in <code>FormField</code>, or
+          pair it with a <code>&lt;label htmlFor&gt;</code> or an <code>aria-label</code>.
+          A placeholder is never a label.
         </li>
         <li>
           <strong>A native input underneath.</strong> <code>type</code> is the native
@@ -61,10 +61,10 @@ import * as InputStories from './Input.stories';
       </p>
       <ul>
         <li>
-          <strong>Donnez-lui toujours un nom.</strong> Associez chaque champ à un{' '}
-          <code>&lt;label htmlFor&gt;</code> ou à un <code>aria-label</code>, en attendant
-          le composant de champ englobant prévu. Un texte indicatif (placeholder) n'est
-          jamais un libellé.
+          <strong>Donnez-lui toujours un nom.</strong> Placez-le dans un{' '}
+          <code>FormField</code>, ou associez-le à un <code>&lt;label htmlFor&gt;</code>{' '}
+          ou à un <code>aria-label</code>. Un texte indicatif (placeholder) n'est jamais
+          un libellé.
         </li>
         <li>
           <strong>Un vrai champ natif.</strong> <code>type</code> est l'attribut natif,
