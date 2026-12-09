@@ -16,7 +16,8 @@ import {
   type Ref,
   type SyntheticEvent,
 } from 'react';
-import { t, type TranslationKey } from '../../../lib/i18n';
+import { t, type Locale, type TranslationKey } from '../../../lib/i18n';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import styles from './FormField.module.css';
 
 const validityKeys = [
@@ -132,7 +133,7 @@ const isInvalid = (element: Element) =>
   (element as ValidatedControl).willValidate &&
   !(element as ValidatedControl).validity.valid;
 
-function nativeMessage({ control, key }: Failing): string {
+function nativeMessage({ control, key }: Failing, locale: Locale): string {
   if (key === 'customError') return control.validationMessage;
   const type = control.getAttribute('type');
   const variant =
@@ -145,7 +146,7 @@ function nativeMessage({ control, key }: Failing): string {
       : key === 'typeMismatch' && (type === 'email' || type === 'url')
         ? `.${type}`
         : '';
-  return t(`formField.${key}${variant}` as TranslationKey).replace(
+  return t(`formField.${key}${variant}` as TranslationKey, locale).replace(
     /\{(\w+)\}/g,
     // Only {step} can lack its attribute, and the default step is 1.
     (_, name: string) => control.getAttribute(name) ?? '1',
@@ -351,9 +352,10 @@ function FormFieldDescription({ className, ref, ...rest }: FormFieldDescriptionP
 
 function FormFieldError({ className, children, ref, ...rest }: FormFieldErrorProps) {
   const { ids, invalid, register, failing, validationMessages } = useFieldContext();
+  const { locale } = useTheme();
   const content = hasContent(children)
     ? children
-    : failing && (validationMessages?.[failing.key] ?? nativeMessage(failing));
+    : failing && (validationMessages?.[failing.key] ?? nativeMessage(failing, locale));
   const shown = invalid && hasContent(content);
   useLayoutEffect(() => (shown ? register('error') : undefined), [shown, register]);
 

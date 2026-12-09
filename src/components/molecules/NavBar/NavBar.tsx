@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { t } from '../../../lib/i18n';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import { Link, type LinkProps } from '../../atoms/Link';
 import styles from './NavBar.module.css';
 
@@ -14,8 +15,14 @@ export interface NavBarLinkProps extends Omit<LinkProps, 'variant'> {
 }
 
 function NavBarRoot({ children, ...rest }: NavBarProps) {
+  const { locale } = useTheme();
   return (
-    <nav aria-label={t('navBar.label')} data-scope="navbar" data-part="root" {...rest}>
+    <nav
+      aria-label={t('navBar.label', locale)}
+      data-scope="navbar"
+      data-part="root"
+      {...rest}
+    >
       <ul className={styles.list} data-scope="navbar" data-part="list">
         {children}
       </ul>

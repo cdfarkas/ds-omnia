@@ -1,8 +1,11 @@
 import type { ReactElement } from 'react';
-import { act, useEffect } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { act, lazy, StrictMode, Suspense, useEffect } from 'react';
+import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
+import { renderToReadableStream, renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { fn } from 'storybook/test';
+import { Spinner } from '../components/atoms/Spinner';
+import { ThemeSwitcher } from '../components/atoms/ThemeSwitcher';
 import { getLocale, t } from './i18n';
 import {
   OmniaThemeProvider,
@@ -81,6 +84,19 @@ describe('OmniaThemeProvider — uncontrolled', () => {
     expect(api.theme).toBe('dark');
     expect(api.skin).toBe('pixel');
   });
+
+  test('keeps the persisted choice under StrictMode', async () => {
+    localStorage.setItem('omnia-theme', JSON.stringify({ theme: 'dark' }));
+    await mount(
+      <StrictMode>
+        <OmniaThemeProvider>
+          <Capture />
+        </OmniaThemeProvider>
+      </StrictMode>,
+    );
+    expect(api.theme).toBe('dark');
+    expect(JSON.parse(localStorage.getItem('omnia-theme') ?? '{}').theme).toBe('dark');
+  });
 });
 
 describe('OmniaThemeProvider — controlled', () => {
@@ -140,5 +156,68 @@ describe('OmniaThemeProvider — locale', () => {
 
     await act(async () => api.setLocale('fr'));
     expect(document.documentElement.lang).toBe('fr');
+  });
+});
+
+describe('OmniaThemeProvider — server rendering', () => {
+  async function hydrateWithStored(stored: Partial<ThemeContextValue>) {
+    const ui = (
+      <OmniaThemeProvider>
+        <ThemeSwitcher />
+        <Spinner />
+      </OmniaThemeProvider>
+    );
+    act(() => root.unmount());
+    container.innerHTML = renderToString(ui);
+    localStorage.setItem('omnia-theme', JSON.stringify(stored));
+    const onRecoverableError = fn();
+    await act(async () => {
+      root = hydrateRoot(container, ui, { onRecoverableError });
+    });
+    return onRecoverableError;
+  }
+
+  test('hydrates a stored theme into the ThemeSwitcher state', async () => {
+    const onRecoverableError = await hydrateWithStored({ theme: 'dark' });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    const [light, dark] = container.querySelectorAll('[data-part="option"]');
+    expect(light.getAttribute('aria-pressed')).toBe('false');
+    expect(dark.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  test('hydrates a stored locale without a hydration error', async () => {
+    const onRecoverableError = await hydrateWithStored({ locale: 'fr' });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelector('[role="status"]')?.textContent).toBe('Chargement');
+  });
+
+  test('concurrent renders keep their own locale across a suspension', async () => {
+    let resolve = () => {};
+    const ready = new Promise<void>((done) => {
+      resolve = done;
+    });
+    const Late = lazy(() => ready.then(() => ({ default: Spinner })));
+
+    const french = await renderToReadableStream(
+      <OmniaThemeProvider locale="fr">
+        <Suspense>
+          <Late />
+        </Suspense>
+      </OmniaThemeProvider>,
+    );
+    const english = await renderToReadableStream(
+      <OmniaThemeProvider locale="en">
+        <Spinner />
+      </OmniaThemeProvider>,
+    );
+    resolve();
+
+    const [frHtml, enHtml] = await Promise.all([
+      new Response(french).text(),
+      new Response(english).text(),
+    ]);
+    expect(frHtml).toContain('Chargement');
+    expect(frHtml).not.toContain('Loading');
+    expect(enHtml).toContain('Loading');
   });
 });

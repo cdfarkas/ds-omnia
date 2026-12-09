@@ -1,5 +1,6 @@
 import { useId, type HTMLAttributes, type Ref } from 'react';
 import { t } from '../../../lib/i18n';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import { join, MainIdContext } from './internal';
 import { PageTemplateHeader } from './Header';
 import { PageTemplateNavbar } from './Navbar';
@@ -21,6 +22,7 @@ export interface PageTemplateProps extends HTMLAttributes<HTMLDivElement> {
  */
 function PageTemplateRoot({ className, children, ref, ...rest }: PageTemplateProps) {
   const mainId = useId();
+  const { locale } = useTheme();
   return (
     <MainIdContext.Provider value={mainId}>
       <div
@@ -31,7 +33,7 @@ function PageTemplateRoot({ className, children, ref, ...rest }: PageTemplatePro
         {...rest}
       >
         <a className={styles.skipLink} href={`#${mainId}`} data-part="skip-link">
-          {t('pageTemplate.skipToContent')}
+          {t('pageTemplate.skipToContent', locale)}
         </a>
         {children}
       </div>
