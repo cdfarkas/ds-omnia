@@ -126,7 +126,9 @@ A PR that changes what a consumer gets or is told carries a `.changeset/*.md` in
 
 `minor` for a new or changed feature, `patch` for a fix or for docs. Stories, tests, ADRs, naming
 studies, CI, tooling, dev dependencies and typos need none: write `Changeset: none, <reason>` in the
-PR body. Changesets reads these files, not PR titles: without one, the changelog stays silent.
+PR body. Changesets reads these files, not PR titles: without one, the changelog stays silent. The
+`changeset` PR check (`scripts/changeset-check.sh`) fails a PR with neither; Renovate PRs and the
+Version Packages PR are exempt.
 
 ## Where the detail lives
 

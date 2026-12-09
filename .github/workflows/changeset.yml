@@ -1,0 +1,25 @@
+name: changeset
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  changeset:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.pull_request.user.login != 'renovate[bot]' &&
+      !(github.head_ref == 'changeset-release/main' &&
+        github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Require a changeset or an opt-out line
+        env:
+          BASE: HEAD^1
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: scripts/changeset-check.sh
