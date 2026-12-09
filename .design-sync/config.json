@@ -3,7 +3,7 @@
   "globalName": "Omnia",
   "shape": "storybook",
   "storybookStatic": ".design-sync/sb-reference",
-  "buildCmd": "corepack pnpm run build",
+  "buildCmd": "corepack pnpm run build && node scripts/design-sync-docs.mjs",
   "titleMap": {
     "Languageswitcher": "LanguageSwitcher",
     "Themeswitcher": "ThemeSwitcher",
@@ -223,5 +223,37 @@
     }
   },
   "readmeHeader": ".design-sync/conventions.md",
-  "guidelinesGlob": ["docs/ARCHITECTURE.md", "docs/components.md", "docs/overrides.md"]
+  "guidelinesGlob": ["ds-docs/*.md"],
+  "docsMap": {
+    "AppHeader": "ds-docs/components/AppHeader.md",
+    "Avatar": "ds-docs/components/Avatar.md",
+    "Badge": "ds-docs/components/Badge.md",
+    "Button": "ds-docs/components/Button.md",
+    "Card": "ds-docs/components/Card.md",
+    "Checkbox": "ds-docs/components/Checkbox.md",
+    "Container": "ds-docs/components/Container.md",
+    "DescriptionList": "ds-docs/components/DescriptionList.md",
+    "Divider": "ds-docs/components/Divider.md",
+    "FormField": "ds-docs/components/FormField.md",
+    "Grid": "ds-docs/components/Grid.md",
+    "Heading": "ds-docs/components/Heading.md",
+    "Icon": "ds-docs/components/Icon.md",
+    "Indicator": "ds-docs/components/Indicator.md",
+    "Input": "ds-docs/components/Input.md",
+    "LanguageSwitcher": "ds-docs/components/LanguageSwitcher.md",
+    "Link": "ds-docs/components/Link.md",
+    "List": "ds-docs/components/List.md",
+    "NavBar": "ds-docs/components/NavBar.md",
+    "OmniaThemeProvider": "ds-docs/components/OmniaThemeProvider.md",
+    "PageHeader": "ds-docs/components/PageHeader.md",
+    "PageTemplate": "ds-docs/components/PageTemplate.md",
+    "SectionHeading": "ds-docs/components/SectionHeading.md",
+    "Spinner": "ds-docs/components/Spinner.md",
+    "Stack": "ds-docs/components/Stack.md",
+    "Stat": "ds-docs/components/Stat.md",
+    "Switch": "ds-docs/components/Switch.md",
+    "Text": "ds-docs/components/Text.md",
+    "Textarea": "ds-docs/components/Textarea.md",
+    "ThemeSwitcher": "ds-docs/components/ThemeSwitcher.md"
+  }
 }
