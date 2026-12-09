@@ -19,7 +19,7 @@ Latin *omnia* ("all things", the neuter plural of *omnis*) — one token contrac
 ## What
 
 - React 19 + TypeScript + Vite components, organised as atoms → molecules → organisms → templates.
-- Compound components (e.g. `Card.Header`, `Dialog`), documented in Storybook.
+- Compound components (e.g. `Card.Header`, `FormField.Label`), documented in Storybook.
 - Two-axis theming: **light/dark** × **neutral/pixel-art**, from one two-tier token file.
 - Bilingual FR/EN labels, ARIA and MDX prose.
 - A full test pyramid — unit, interaction and accessibility — run from a single Storybook runner.
