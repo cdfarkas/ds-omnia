@@ -20,6 +20,14 @@ contestable. A guess that hides a broken rule costs more than the pause to surfa
 
 ## ADR format
 
-ADRs are checked by the shared `adr / check` workflow. ADRs numbered 0037 and up use the status `Proposed`,
-`Accepted (YYYY-MM-DD).` or `Superseded by ADR NNNN (YYYY-MM-DD).`, and a living doc may cite only an
-accepted ADR. Earlier ADRs (0001 to 0036) are legacy and not checked.
+ADRs are checked by the shared `adr / check` workflow (`.github/adr-check.json`).
+
+- **Legacy ADRs (0001 to 0036)**: format and status are not checked, but a PR may change only their
+  Status section. Any other edit, a rename or a deletion fails (`legacy on the base, nothing outside
+  its Status section can change`). To change a decision, write a new ADR (0037 and up) that cites the
+  old one and point the old Status at it. The check accepts any Status text there.
+- **ADRs 0037 and up**: status is `Proposed`, `Accepted (YYYY-MM-DD).` or `Superseded by ADR NNNN
+  (YYYY-MM-DD).`. An accepted ADR is cited in a living doc. Once accepted, only its Status may change,
+  to superseded.
+- **Living docs** (listed in `.github/adr-check.json`) may cite any legacy ADR, but a 0037+ ADR only
+  once accepted.
