@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -58,13 +59,24 @@ function pickStored<T extends string>(
     : fallback;
 }
 
-function useAxis<T>(
+function useAxis<T extends string>(
+  key: keyof ThemeState,
+  allowed: readonly T[],
   controlled: T | undefined,
-  init: () => T,
+  fallback: T,
   onChange?: (value: T) => void,
 ): [T, (value: T) => void] {
-  const [internal, setInternal] = useState(init);
-  const value = controlled ?? internal;
+  const [internal, setInternal] = useState<T>();
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read storage after hydration so the first render matches the server HTML
+    setInternal((current) => current ?? pickStored(key, allowed, fallback));
+  }, [key, allowed, fallback]);
+  useEffect(() => {
+    if (controlled === undefined && internal !== undefined) {
+      writeStored({ ...readStored(), [key]: internal });
+    }
+  }, [key, controlled, internal]);
+  const value = controlled ?? internal ?? fallback;
   const set = useCallback(
     (next: T) => {
       if (controlled === undefined) setInternal(next);
@@ -91,7 +103,10 @@ export interface OmniaThemeProviderProps {
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
   skin: 'default',
-  locale: 'en',
+  // Without a provider, components follow the module locale set by `setLocale`.
+  get locale() {
+    return getLocale();
+  },
   setTheme: () => {},
   setSkin: () => {},
   setLocale: () => {},
@@ -118,18 +133,18 @@ export function OmniaThemeProvider({
   children,
 }: OmniaThemeProviderProps): ReactNode {
   const [theme, setTheme] = useAxis(
+    'theme',
+    themes,
     themeProp,
-    () => pickStored('theme', themes, defaultTheme),
+    defaultTheme,
     onThemeChange,
   );
-  const [skin, setSkin] = useAxis(
-    skinProp,
-    () => pickStored('skin', skins, defaultSkin),
-    onSkinChange,
-  );
+  const [skin, setSkin] = useAxis('skin', skins, skinProp, defaultSkin, onSkinChange);
   const [locale, setLocale] = useAxis(
+    'locale',
+    locales,
     localeProp,
-    () => pickStored('locale', locales, defaultLocale),
+    defaultLocale,
     onLocaleChange,
   );
 
@@ -146,14 +161,6 @@ export function OmniaThemeProvider({
     documentElement.setAttribute('data-skin', skin);
     documentElement.lang = locale;
   }, [theme, skin, locale]);
-
-  useEffect(() => {
-    const next: Partial<ThemeState> = {};
-    if (themeProp === undefined) next.theme = theme;
-    if (skinProp === undefined) next.skin = skin;
-    if (localeProp === undefined) next.locale = locale;
-    if (Object.keys(next).length > 0) writeStored({ ...readStored(), ...next });
-  }, [theme, skin, locale, themeProp, skinProp, localeProp]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({ theme, skin, locale, setTheme, setSkin, setLocale, toggleTheme }),

@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { t } from '../../../lib/i18n';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import styles from './Spinner.module.css';
 
 export type SpinnerSize = 'sm' | 'md' | 'lg';
@@ -20,6 +21,7 @@ const sizeClass: Record<SpinnerSize, string> = {
  * `aria-hidden` makes it decorative. Consumes semantic tokens only; the ring uses `currentColor`.
  */
 export function Spinner({ variantSize = 'md', className, ...rest }: SpinnerProps) {
+  const { locale } = useTheme();
   const classes = [styles.root, sizeClass[variantSize], className]
     .filter(Boolean)
     .join(' ');
@@ -27,7 +29,7 @@ export function Spinner({ variantSize = 'md', className, ...rest }: SpinnerProps
   return (
     <span
       role="status"
-      aria-label={t('spinner.loading')}
+      aria-label={t('spinner.loading', locale)}
       className={classes}
       data-scope="spinner"
       data-part="root"
@@ -40,7 +42,7 @@ export function Spinner({ variantSize = 'md', className, ...rest }: SpinnerProps
         data-scope="spinner"
         data-part="ring"
       />
-      <span className={styles.srOnly}>{t('spinner.loading')}</span>
+      <span className={styles.srOnly}>{t('spinner.loading', locale)}</span>
     </span>
   );
 }

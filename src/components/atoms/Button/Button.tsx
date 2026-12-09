@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { t } from '../../../lib/i18n';
 import type { Intent } from '../../../lib/intents';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import styles from './Button.module.css';
 
 export type ButtonIntent = Intent;
@@ -31,6 +32,7 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
+  const { locale } = useTheme();
   const classes = [styles.button, sizeClass[variantSize], className]
     .filter(Boolean)
     .join(' ');
@@ -60,7 +62,7 @@ export function Button({
               data-scope="button"
               data-part="spinner"
             />
-            <span className={styles.srOnly}>{t('button.loading')}</span>
+            <span className={styles.srOnly}>{t('button.loading', locale)}</span>
           </>
         ) : null}
         <span data-scope="button" data-part="label">

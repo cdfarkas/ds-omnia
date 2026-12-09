@@ -223,16 +223,18 @@ export const App = () => (
         <strong>
           Pass <code>theme</code>, <code>skin</code> and <code>locale</code>.
         </strong>{' '}
-        Without them, the provider reads <code>localStorage</code> on its first render. If
-        the stored locale differs from the server HTML, React reports hydration error
-        #418. If the stored theme differs, the page shows the stored theme but{' '}
-        <code>ThemeSwitcher</code> keeps the server's <code>aria-pressed</code>, with no
-        console error.
+        Without them, the server renders the defaults and the provider applies the choice
+        stored in <code>localStorage</code> just after hydration. Until then, the page
+        shows the default language and <code>ThemeSwitcher</code> shows the default theme.
       </li>
       <li>
-        <strong>One locale per server process.</strong> The whole process shares one
-        locale. Do not render two locales at once on one server: a component that suspends
-        can come out in the other request's language.
+        <strong>
+          Pass the locale to <code>t()</code>.
+        </strong>{' '}
+        Omnia components read the locale from their provider, so one server can render
+        several locales at once. In your own components, call{' '}
+        <code>t(key, useTheme().locale)</code>: without the locale, <code>t()</code> reads
+        one locale shared by the whole server process.
       </li>
     </ul>
   }
@@ -250,16 +252,19 @@ export const App = () => (
         <strong>
           Passez <code>theme</code>, <code>skin</code> et <code>locale</code>.
         </strong>{' '}
-        Sans eux, le provider lit <code>localStorage</code> à son premier rendu. Si la
-        langue enregistrée diffère du HTML du serveur, React signale l'erreur
-        d'hydratation #418. Si le thème enregistré diffère, la page affiche le thème
-        enregistré mais <code>ThemeSwitcher</code> garde le <code>aria-pressed</code> du
-        serveur, sans erreur dans la console.
+        Sans eux, le serveur rend les valeurs par défaut et le provider applique le choix
+        enregistré dans <code>localStorage</code> juste après l'hydratation. Jusque-là, la
+        page affiche la langue par défaut et <code>ThemeSwitcher</code> le thème par
+        défaut.
       </li>
       <li>
-        <strong>Une langue par processus serveur.</strong> Tout le processus partage une
-        seule langue. Ne rendez pas deux langues en même temps sur un même serveur : un
-        composant qui suspend peut sortir dans la langue de l'autre requête.
+        <strong>
+          Passez la langue à <code>t()</code>.
+        </strong>{' '}
+        Les composants Omnia lisent la langue de leur provider : un même serveur peut donc
+        rendre plusieurs langues en même temps. Dans vos propres composants, appelez{' '}
+        <code>t(key, useTheme().locale)</code> : sans la langue, <code>t()</code> lit une
+        seule langue partagée par tout le processus serveur.
       </li>
     </ul>
   }

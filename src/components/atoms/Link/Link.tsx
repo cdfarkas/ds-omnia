@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { t } from '../../../lib/i18n';
+import { useTheme } from '../../../lib/OmniaThemeProvider';
 import styles from './Link.module.css';
 
 export type LinkVariant = 'inline' | 'standalone';
@@ -47,6 +48,7 @@ export function Link({
   children,
   ...rest
 }: LinkProps) {
+  const { locale } = useTheme();
   const classes = [styles.link, variantClass[variant], className]
     .filter(Boolean)
     .join(' ');
@@ -66,7 +68,7 @@ export function Link({
       {children}
       {external ? (
         <>
-          <span className={styles.srOnly}>{t('link.external')}</span>
+          <span className={styles.srOnly}>{t('link.external', locale)}</span>
           <ExternalIcon />
         </>
       ) : null}

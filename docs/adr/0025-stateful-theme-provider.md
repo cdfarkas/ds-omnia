@@ -4,6 +4,8 @@
 
 Accepted <!-- supersedes ADR 0017 -->
 
+The server-rendering behaviour is amended by ADR 0037.
+
 ## Context
 
 ADR 0017 made `OmniaThemeProvider` Omnia's single theming mechanism, writing `data-theme`/`data-skin`
