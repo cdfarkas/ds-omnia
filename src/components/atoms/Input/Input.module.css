@@ -72,7 +72,7 @@
     outline-offset: 2px;
   }
 
-  .root:where(:hover, :focus-within):not([data-disabled], [data-readonly]) {
+  .root:where(:hover, :focus-within):not(:has(> :disabled), [data-readonly]) {
     transform: translate(-3px, -3px);
     box-shadow: var(--omnia-shadow-raised-hover);
   }
@@ -86,7 +86,7 @@
     box-shadow: none;
   }
 
-  .root[data-disabled] {
+  .root:has(> :disabled) {
     border-style: dashed;
     border-color: var(--omnia-color-border-default);
     background-color: var(--omnia-color-bg-disabled);
@@ -120,7 +120,7 @@
   }
 
   :global([data-skin='pixel'])
-    .root:where(:hover, :focus-within):not([data-disabled], [data-readonly]) {
+    .root:where(:hover, :focus-within):not(:has(> :disabled), [data-readonly]) {
     transform: none;
     box-shadow: none;
   }
@@ -130,7 +130,7 @@
       transition: none;
     }
 
-    .root:where(:hover, :focus-within):not([data-disabled], [data-readonly]) {
+    .root:where(:hover, :focus-within):not(:has(> :disabled), [data-readonly]) {
       transform: none;
     }
   }

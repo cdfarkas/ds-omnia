@@ -21,7 +21,7 @@
   }
 
   .gapNone {
-    --omnia-grid-gap: 0;
+    --omnia-grid-gap: 0px;
   }
 
   .gapSm {
