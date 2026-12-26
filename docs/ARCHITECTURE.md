@@ -15,17 +15,17 @@ src/
   components/
     atoms/       smallest building blocks (Button, Input, …)
     molecules/   small compositions of atoms (FormField, Card, …)
-    organisms/   larger, self-contained sections (Dialog, AppHeader, …)
-    templates/   page-level layout, no real content (DashboardTemplate)
+    organisms/   larger, self-contained sections (AppHeader, PageHeader)
+    templates/   page-level layout, no real content (PageTemplate)
 ```
 
 A component only ever imports from its own layer or a **lower** one: molecules use atoms, organisms
 use molecules and atoms, templates use everything. Never upward, never sideways within a layer
 without a deliberate reason.
 
-Template-tier components carry a `Template` suffix (`PageTemplate`, `DashboardTemplate`) so a page
-scaffold is self-describing at the call site; atoms, molecules and organisms stay unsuffixed. See
-ADR 0035 (extends the naming convention, ADR 0024).
+Template-tier components carry a `Template` suffix (`PageTemplate`) so a page scaffold is
+self-describing at the call site; atoms, molecules and organisms stay unsuffixed. See ADR 0035
+(extends the naming convention, ADR 0024).
 
 ### Co-location
 
@@ -50,10 +50,10 @@ the parts share state:
 
 - **Shared state between parts** (open/close, selected value, validation status) → **React Context**.
   The parent owns the state and exposes it through a context the sub-parts consume. Examples:
-  `Dialog` (open state, focus trap), `FormField` (ids and invalid/required state shared by its
-  label, description and error; the control gets them through `FormField.Control` or
-  `useFormField()`, so atoms never consume the context — ADR 0029; with `validateOn` it also shows
-  the control's native constraint validation with Omnia messages — ADR 0030).
+  `PageTemplate` (the `Main` id its skip link targets), `FormField` (ids and
+  invalid/required state shared by its label, description and error; the control gets them through
+  `FormField.Control` or `useFormField()`, so atoms never consume the context — ADR 0029;
+  with `validateOn` it also shows the control's native constraint validation with Omnia messages — ADR 0030).
 - **No shared state**, parts are just a documented slot layout → **plain dot-notation**, no context.
   The parent attaches sub-components as static properties. Example: `Card.Header`, `Card.Body`,
   `Card.Footer` — purely structural.
@@ -102,9 +102,9 @@ two tiers cleanly separated.
 
 ## Theming — one provider, two independent axes
 
-Two orthogonal axes — **`theme` (light / dark)** and **`skin` (default / pixel)** — both resolve
-against the semantic token layer on the **document root**. One exported component drives them:
-`OmniaThemeProvider` sets `data-theme` and `data-skin` on `<html>` and exposes `{ theme, skin,
+Two orthogonal axes — **`theme` (light / dark)** and **`skin` (default / pixel / brutalist)** —
+both resolve against the semantic token layer on the **document root**. One exported component
+drives them: `OmniaThemeProvider` sets `data-theme` and `data-skin` on `<html>` and exposes `{ theme, skin,
 locale }` plus their setters (`setTheme`, `setSkin`, `setLocale`, `toggleTheme`) through `useTheme()`
 (ADR 0025, superseding ADR 0017). It is the single theming mechanism for the library, Storybook and
 the docs.
@@ -186,12 +186,14 @@ never has to fight the cascade.
 
 Mobile-first, three mechanisms, chosen by what the layout depends on (ADR 0014):
 
-- **Viewport `@media`** for Dialog and page templates, on one em scale only: `(width >= 30em)` sm,
-  `48em` md, `64em` lg, `80em` xl, written in range notation. A stylelint
-  `media-feature-name-value-allowed-list` rule rejects any other width value in a media query.
-- **`@container`** inside components whose layout follows their own width (Card, Tabs),
-  with `rem` thresholds local to the component. The container needs a width given by its parent.
-- **Fluid CSS, no breakpoint** for atoms.
+- **Viewport `@media`** for AppHeader, page templates, Heading's type scale (ADR 0036) and
+  Container's gutters, on one em scale only: `(width >= 30em)` sm, `48em` md, `64em` lg, `80em` xl,
+  written in range notation. A stylelint `media-feature-name-value-allowed-list` rule
+  rejects any other width value in a media query.
+- **`@container`** inside components whose layout follows their own width (Card, DescriptionList,
+  SectionHeading, Stat), with `rem` thresholds local to the component. The container needs a
+  width given by its parent.
+- **Fluid CSS, no breakpoint** for the other atoms.
 
 The unprefixed style must work at 320 CSS px (WCAG 1.4.10); the visual gate shoots every story at
 that width. No responsive props, no utility classes, and no `useMediaQuery` hook until a component
