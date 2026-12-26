@@ -184,7 +184,8 @@ export function useTheme(): ThemeContextValue {
 export function getThemeInitScript(
   fallback: { theme?: Theme; skin?: Skin } = {},
 ): string {
-  const theme = JSON.stringify(fallback.theme ?? 'light');
-  const skin = JSON.stringify(fallback.skin ?? 'default');
+  const literal = (value: string) => JSON.stringify(value).replace(/</g, '\\u003c');
+  const theme = literal(fallback.theme ?? 'light');
+  const skin = literal(fallback.skin ?? 'default');
   return `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'{}'),r=document.documentElement;r.setAttribute('data-theme',s.theme||${theme});r.setAttribute('data-skin',s.skin||${skin});}catch(e){}})();`;
 }

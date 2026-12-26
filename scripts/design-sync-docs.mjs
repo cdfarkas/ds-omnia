@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = 'ds-docs';
+const STORYBOOK_URL = 'https://cdfarkas.github.io/ds-omnia/';
 const COMPONENT_DOC_DIRS = ['src/components', 'src/lib'];
 const GUIDELINES = ['docs/ARCHITECTURE.md', 'docs/components.md', 'docs/overrides.md'];
 // The converter publishes ds-docs/X.md as guidelines/ds-docs/X.md.
@@ -79,7 +80,8 @@ function inline(nodes) {
       else if (tag === 'a') {
         const href =
           attrsOf(n).find((a) => a.name?.getText() === 'href')?.initializer?.text ?? '';
-        out += /^https?:/.test(href) ? `[${inner}](${href})` : inner;
+        const url = href.startsWith('?path=') ? STORYBOOK_URL + href : href;
+        out += /^https?:/.test(url) ? `[${inner}](${url})` : inner;
       } else out += inner;
     }
   }
@@ -111,7 +113,8 @@ function localized(node) {
   const en = attrsOf(node).find((a) => a.name?.getText() === 'en')?.initializer;
   if (!en) return '';
   if (ts.isStringLiteral(en)) return en.text;
-  return en.expression ? block(en.expression) : '';
+  if (!en.expression) return '';
+  return block(en.expression).replace(/(`\w+`) story below\b/g, '$1 Storybook story');
 }
 
 // Drops headings whose section is empty (a story or arg-table block that has no markdown form).
@@ -152,6 +155,10 @@ export function mdxToMarkdown(mdx) {
       continue;
     }
     if (/^import\s/.test(line)) continue;
+    if (/^## <Localized en="Live demo"/.test(line)) {
+      while (i + 1 < lines.length && !/^##? /.test(lines[i + 1])) i++;
+      continue;
+    }
     if (/^<[A-Z]/.test(line)) {
       let j = i;
       let node = null;

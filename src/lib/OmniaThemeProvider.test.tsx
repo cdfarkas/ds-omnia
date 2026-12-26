@@ -8,8 +8,11 @@ import { Spinner } from '../components/atoms/Spinner';
 import { ThemeSwitcher } from '../components/atoms/ThemeSwitcher';
 import { getLocale, t } from './i18n';
 import {
+  getThemeInitScript,
   OmniaThemeProvider,
   useTheme,
+  type Skin,
+  type Theme,
   type ThemeContextValue,
 } from './OmniaThemeProvider';
 
@@ -219,5 +222,27 @@ describe('OmniaThemeProvider — server rendering', () => {
     expect(frHtml).toContain('Chargement');
     expect(frHtml).not.toContain('Loading');
     expect(enHtml).toContain('Loading');
+  });
+});
+
+describe('getThemeInitScript', () => {
+  test('returns the documented script by default', () => {
+    expect(getThemeInitScript()).toBe(
+      `(function(){try{var s=JSON.parse(localStorage.getItem("omnia-theme")||'{}'),r=document.documentElement;r.setAttribute('data-theme',s.theme||"light");r.setAttribute('data-skin',s.skin||"default");}catch(e){}})();`,
+    );
+  });
+
+  test('a fallback value cannot close the inline script and is applied as is', () => {
+    const theme = '</script><script>alert(1)</script>';
+    const skin = '<!--<script>';
+    const script = getThemeInitScript({ theme: theme as Theme, skin: skin as Skin });
+    expect(script).not.toContain('<');
+
+    const element = document.createElement('script');
+    element.textContent = script;
+    document.head.append(element);
+    element.remove();
+    expect(document.documentElement.getAttribute('data-theme')).toBe(theme);
+    expect(document.documentElement.getAttribute('data-skin')).toBe(skin);
   });
 });
