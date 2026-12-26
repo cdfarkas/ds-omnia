@@ -52,6 +52,31 @@ describe('design-sync docs', () => {
     );
   });
 
+  test('keeps script and style snippets once the converter strips raw blocks', () => {
+    const mdx = [
+      'Add an inline `<script>` in the head.',
+      '',
+      '```html',
+      '<script>',
+      '  run();',
+      '</script>',
+      '<style>',
+      '  a {}',
+      '</style>',
+      '```',
+      '',
+      'After.',
+    ].join('\n');
+    // The regex of ingestDoc in the design-sync converter.
+    const published = mdxToMarkdown(mdx).replace(
+      /<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi,
+      '',
+    );
+    expect(published).toBe(
+      mdx.replace('</script>', '</script >').replace('</style>', '</style >') + '\n',
+    );
+  });
+
   test('drops the French section and unpublished links from a guideline', () => {
     const md = [
       '<!-- generated -->',

@@ -164,7 +164,8 @@ export function mdxToMarkdown(mdx) {
     }
     out.push(line.replace(/<Localized\b[^>]*\/>/g, (m) => localized(parseJsx(m))));
   }
-  return tidy(out.join('\n'));
+  // The converter deletes raw <script>/<style> blocks, even in code; it misses an end tag with a space.
+  return tidy(out.join('\n')).replace(/<\/(script|style)>/gi, '</$1 >');
 }
 
 /** Makes a repo markdown doc safe to publish: English only, every link and doc path resolvable. */
